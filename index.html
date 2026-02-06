@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    <style>
+        /* --- CSS STYLES (Make it look cute) --- */
+        body {
+            background-color: #ffe6e9; /* Light pink background */
+            font-family: 'Comic Sans MS', 'cursive', sans-serif; /* Cute font */
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden; /* Prevents side scrolling */
+            color: #d63384;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            border: 3px solid #ffb7c5;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* The Images */
+        .gif-container img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 3px solid #ffd1dc;
+        }
+
+        /* The Buttons */
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 0 #c9184a;
+        }
+
+        .yes-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .no-btn {
+            background-color: #e9ecef;
+            color: #333;
+            box-shadow: 0 4px 0 #ced4da;
+            position: relative; /* Needed for the 'run away' effect if we added it, but we are using error msg */
+        }
+
+        /* Hidden success page */
+        #success-page {
+            display: none;
+        }
+
+        /* Sparkles animation */
+        .sparkle {
+            position: fixed;
+            color: #ffd700;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Special cat/dog text style */
+        .highlight {
+            color: #ff8fa3;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="question-page">
+        <h1>Will you be my Valentine? 🌹</h1>
+        
+        <div class="gif-container">
+            <img src="https://media1.tenor.com/m/X-jA_vmTHUYAAAAd/yapapa-yapapa-cat.gif" alt="Cute Cat">
+        </div>
+
+        <p>I know I'm a <span class="highlight">cat person</span> 🐱...</p>
+        <p>But for you, I can be a <span class="highlight">dog too!</span> 🐶</p>
+        <p><i>*Woof Woof*</i> 🦴</p>
+        
+        <div class="buttons">
+            <button class="yes-btn" onclick="acceptLove()">YES! 💖</button>
+            <button class="no-btn" onclick="rejectLove()">No 🙄</button>
+        </div>
+    </div>
+
+    <div class="container" id="success-page">
+        <h1>YAY! You made me the happiest! 🥰</h1>
+        
+        <div class="gif-container">
+            <img src="https://media.tenor.com/2V_jXaYzkL4AAAAi/puppy-love.gif" alt="Happy Dog">
+        </div>
+
+        <p>Thank you for saying yes, my love! ❤️</p>
+        <p>I would love to take you on a date soon!</p>
+        <p><b>Venue & Time:</b> To be decided (whenever you are free!)</p>
+        <p>I love you so much! ✨</p>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        function acceptLove() {
+            // Hide question page, show success page
+            document.getElementById('question-page').style.display = 'none';
+            document.getElementById('success-page').style.display = 'block';
+            createSparkles();
+        }
+
+        function rejectLove() {
+            // The requested "Error" message
+            alert("⚠️ SYSTEM ERROR ⚠️\n\nCode 404: 'No' option not found.\n\nYou are stuck with me! Try pressing YES instead! 😈");
+        }
+
+        // Function to make sparkly hearts fall
+        function createSparkles() {
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.innerHTML = '✨'; // You can change this to ❤️
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.body.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
